@@ -1,16 +1,101 @@
-# React + Vite
+# Configurador de presupuesto de un PC
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Descripción
 
-Currently, two official plugins are available:
+Aplicación web desarrollada con React que permite configurar un ordenador seleccionando diferentes componentes y calcular automáticamente el presupuesto final.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+El usuario puede elegir un componente de cada categoría, consultar sus características y precios, comprobar la compatibilidad entre algunas piezas y guardar hasta tres configuraciones para recuperarlas posteriormente.
 
-## React Compiler
+El precio total se calcula incluyendo el IVA del 21 %.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Funcionalidades
 
-## Expanding the ESLint configuration
+- Selección de componentes por categorías:
+  - Procesador.
+  - Placa base.
+  - Memoria RAM.
+  - Almacenamiento.
+  - Tarjeta gráfica.
+  - Fuente de alimentación.
+  - Caja.
+- Visualización del nombre, características y precio de cada componente.
+- Cálculo automático del presupuesto con IVA incluido.
+- Comprobación de compatibilidad entre el procesador y la placa base mediante el socket.
+- Comprobación de la potencia necesaria de la fuente de alimentación.
+- Posibilidad de reiniciar la configuración.
+- Guardado de hasta tres configuraciones con un nombre personalizado.
+- Carga y eliminación de configuraciones guardadas.
+- Persistencia de los datos mediante `localStorage`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tecnologías utilizadas
+
+- React.
+- JavaScript.
+- Vite.
+- Tailwind CSS.
+- HTML.
+- CSS.
+- localStorage.
+
+## Instalación y ejecución
+
+Para ejecutar el proyecto en local, sigue estos pasos:
+
+1. Clonar el repositorio:
+
+   ```bash
+   git clone https://github.com/Mar-0601/configurador-pc.git
+   ```
+
+2. Entrar en la carpeta del proyecto:
+
+   ```bash
+   cd configurador-pc
+   ```
+
+3. Instalar las dependencias:
+
+   ```bash
+   npm install
+   ```
+
+4. Iniciar el servidor de desarrollo:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Abrir en el navegador la dirección que proporciona Vite, normalmente:
+
+   `http://localhost:5173/`
+
+## Estructura del proyecto
+
+```text
+configurador-pc/
+│
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── Categoria.jsx
+│   │   └── Resumen.jsx
+│   │
+│   ├── data/
+│   │   └── componentes.json
+│   │
+│   ├── hooks/
+│   │
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+│
+├── index.html
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+## Autor
+
+Proyecto realizado como actividad práctica de Desarrollo de Aplicaciones Web (DAW).
