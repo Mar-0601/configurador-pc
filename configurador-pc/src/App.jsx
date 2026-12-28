@@ -89,6 +89,11 @@ const guardarConfiguracion = () => {
   setNombreConfiguracion('')
 
   alert('Configuración guardada correctamente.')
+
+  // Cargamos una configuración guardada
+const cargarConfiguracion = (configuracion) => {
+  setSeleccion(configuracion.seleccion)
+}
 }
 
   return (
@@ -175,6 +180,44 @@ const guardarConfiguracion = () => {
   <p className="mt-2 text-sm text-gray-500">
     Configuraciones guardadas: {configuraciones.length} / 3
   </p>
+
+  {configuraciones.length > 0 && (
+  <div className="mt-5 border-t border-gray-200 pt-4">
+
+    <h3 className="mb-3 font-semibold text-gray-800">
+      Mis configuraciones
+    </h3>
+
+    <div className="space-y-3">
+      {configuraciones.map((configuracion) => (
+        <div
+          key={configuracion.id}
+          className="flex flex-col justify-between gap-3 rounded-lg bg-gray-50 p-4 sm:flex-row sm:items-center"
+        >
+
+          <div>
+            <p className="font-semibold text-gray-800">
+              {configuracion.nombre}
+            </p>
+
+            <p className="text-sm text-gray-500">
+              Total: {configuracion.total.toFixed(2)} €
+            </p>
+          </div>
+
+          <button
+            onClick={() => cargarConfiguracion(configuracion)}
+            className="rounded-lg bg-green-600 px-4 py-2 font-semibold text-white transition hover:bg-green-700"
+          >
+            Cargar configuración
+          </button>
+
+        </div>
+      ))}
+    </div>
+
+  </div>
+)}
 
 </div>
 
