@@ -147,6 +147,37 @@ const guardarConfiguracion = () => {
           Reiniciar configuración
         </button>
 
+        <div className="mb-8 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+
+  <h2 className="mb-3 text-lg font-bold text-gray-800">
+    Guardar configuración
+  </h2>
+
+  <div className="flex flex-col gap-3 sm:flex-row">
+
+    <input
+      type="text"
+      value={nombreConfiguracion}
+      onChange={(e) => setNombreConfiguracion(e.target.value)}
+      placeholder="Nombre de tu configuración"
+      className="flex-1 rounded-lg border border-gray-300 p-3 outline-none focus:border-blue-500"
+    />
+
+    <button
+      onClick={guardarConfiguracion}
+      className="rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white transition hover:bg-blue-700"
+    >
+      Guardar PC
+    </button>
+
+  </div>
+
+  <p className="mt-2 text-sm text-gray-500">
+    Configuraciones guardadas: {configuraciones.length} / 3
+  </p>
+
+</div>
+
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
 
           <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
