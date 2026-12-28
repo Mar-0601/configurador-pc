@@ -1,121 +1,148 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+
+import { useState, useMemo, useEffect } from 'react'
+import componentes from './data/componentes.json'
+import Categoria from './components/Categoria'
+import Resumen from './components/Resumen'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [seleccion, setSeleccion] = useState({
+    procesador: null,
+    placaBase: null,
+    ram: null,
+    almacenamiento: null,
+    tarjetaGrafica: null,
+    fuente: null,
+    caja: null
+  })
+
+  // Calculamos la suma de los precios de los componentes
+  const subtotal = useMemo(() => {
+    return Object.values(seleccion).reduce((total, componente) => {
+      return total + (componente?.precio || 0)
+    }, 0)
+  }, [seleccion])
+
+  // Añadimos el 21 % de IVA
+  const total = useMemo(() => {
+    return subtotal * 1.21
+  }, [subtotal])
+
+  // Reiniciamos todas las selecciones
+  const reiniciarConfiguracion = () => {
+    setSeleccion({
+      procesador: null,
+      placaBase: null,
+      ram: null,
+      almacenamiento: null,
+      tarjetaGrafica: null,
+      fuente: null,
+      caja: null
+    })
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+    <main className="min-h-screen bg-slate-100 px-4 py-8">
+
+      <div className="mx-auto max-w-7xl">
+
+        <header className="mb-8">
+          <h1 className="text-3xl font-bold text-gray-900">
+            Configurador de PC
+          </h1>
+
+          <p className="mt-2 text-gray-600">
+            Selecciona los componentes para montar tu ordenador.
           </p>
-        </div>
+        </header>
+
         <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+          onClick={reiniciarConfiguracion}
+          className="mb-6 rounded-lg bg-red-600 px-5 py-3 font-semibold text-white transition hover:bg-red-700"
         >
-          Count is {count}
+          Reiniciar configuración
         </button>
-      </section>
 
-      <div className="ticks"></div>
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+          <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
+
+            <Categoria
+              titulo="Procesador"
+              opciones={componentes.procesador}
+              seleccionado={seleccion.procesador}
+              onSelect={(producto) =>
+                setSeleccion({ ...seleccion, procesador: producto })
+              }
+            />
+
+            <Categoria
+              titulo="Placa base"
+              opciones={componentes.placaBase}
+              seleccionado={seleccion.placaBase}
+              onSelect={(producto) =>
+                setSeleccion({ ...seleccion, placaBase: producto })
+              }
+            />
+
+            <Categoria
+              titulo="Memoria RAM"
+              opciones={componentes.ram}
+              seleccionado={seleccion.ram}
+              onSelect={(producto) =>
+                setSeleccion({ ...seleccion, ram: producto })
+              }
+            />
+
+            <Categoria
+              titulo="Almacenamiento"
+              opciones={componentes.almacenamiento}
+              seleccionado={seleccion.almacenamiento}
+              onSelect={(producto) =>
+                setSeleccion({ ...seleccion, almacenamiento: producto })
+              }
+            />
+
+            <Categoria
+              titulo="Tarjeta gráfica"
+              opciones={componentes.tarjetaGrafica}
+              seleccionado={seleccion.tarjetaGrafica}
+              onSelect={(producto) =>
+                setSeleccion({ ...seleccion, tarjetaGrafica: producto })
+              }
+            />
+
+            <Categoria
+              titulo="Fuente de alimentación"
+              opciones={componentes.fuente}
+              seleccionado={seleccion.fuente}
+              onSelect={(producto) =>
+                setSeleccion({ ...seleccion, fuente: producto })
+              }
+            />
+
+            <Categoria
+              titulo="Caja"
+              opciones={componentes.caja}
+              seleccionado={seleccion.caja}
+              onSelect={(producto) =>
+                setSeleccion({ ...seleccion, caja: producto })
+              }
+            />
+
+          </section>
+
+          <aside className="lg:sticky lg:top-6 lg:self-start">
+            <Resumen
+              seleccion={seleccion}
+              total={total}
+            />
+          </aside>
+
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      </div>
+
+    </main>
   )
 }
 
