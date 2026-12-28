@@ -15,6 +15,12 @@ function App() {
     caja: null
   })
 
+  // Configuraciones guardadas
+const [configuraciones, setConfiguraciones] = useState([])
+
+// Nombre de la configuración que queremos guardar
+const [nombreConfiguracion, setNombreConfiguracion] = useState('')
+
   // Calculamos la suma de los precios de los componentes
   const subtotal = useMemo(() => {
     return Object.values(seleccion).reduce((total, componente) => {
@@ -59,6 +65,31 @@ const fuenteIncompatible =
       caja: null
     })
   }
+
+  // Guardamos una configuración
+const guardarConfiguracion = () => {
+  if (!nombreConfiguracion.trim()) {
+    alert('Escribe un nombre para la configuración.')
+    return
+  }
+
+  if (configuraciones.length >= 3) {
+    alert('Solo puedes guardar un máximo de 3 configuraciones.')
+    return
+  }
+
+  const nuevaConfiguracion = {
+    id: Date.now(),
+    nombre: nombreConfiguracion,
+    seleccion: { ...seleccion },
+    total: total
+  }
+
+  setConfiguraciones([...configuraciones, nuevaConfiguracion])
+  setNombreConfiguracion('')
+
+  alert('Configuración guardada correctamente.')
+}
 
   return (
     <main className="min-h-screen bg-slate-100 px-4 py-8">
