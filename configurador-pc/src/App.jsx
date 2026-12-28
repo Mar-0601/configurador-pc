@@ -27,6 +27,12 @@ function App() {
     return subtotal * 1.21
   }, [subtotal])
 
+  // Comprobamos la compatibilidad del procesador y la placa base
+const socketIncompatible =
+  seleccion.procesador &&
+  seleccion.placaBase &&
+  seleccion.procesador.socket !== seleccion.placaBase.socket
+  
   // Reiniciamos todas las selecciones
   const reiniciarConfiguracion = () => {
     setSeleccion({
