@@ -32,7 +32,21 @@ const socketIncompatible =
   seleccion.procesador &&
   seleccion.placaBase &&
   seleccion.procesador.socket !== seleccion.placaBase.socket
-  
+
+  // Calculamos el consumo estimado del ordenador
+const consumoEstimado =
+  (seleccion.procesador?.consumo || 0) +
+  (seleccion.tarjetaGrafica?.consumo || 0) +
+  150
+
+// Añadimos un margen de seguridad del 30 %
+const potenciaNecesaria = consumoEstimado * 1.3
+
+// Comprobamos si la fuente tiene suficiente potencia
+const fuenteIncompatible =
+  seleccion.fuente &&
+  seleccion.fuente.potencia < potenciaNecesaria
+
   // Reiniciamos todas las selecciones
   const reiniciarConfiguracion = () => {
     setSeleccion({
@@ -60,6 +74,40 @@ const socketIncompatible =
             Selecciona los componentes para montar tu ordenador.
           </p>
         </header>
+
+        {socketIncompatible && (
+  <div className="mb-6 rounded-lg border border-red-300 bg-red-50 p-4 text-red-700">
+    <p className="font-bold">
+      ¡Componentes incompatibles!
+    </p>
+
+    <p className="mt-1 text-sm">
+      El socket del procesador no coincide con el de la placa base.
+      Selecciona componentes compatibles.
+    </p>
+  </div>
+)}
+
+{fuenteIncompatible && (
+  <div className="mb-6 rounded-lg border border-red-300 bg-red-50 p-4 text-red-700">
+    <p className="font-bold">
+      ¡Potencia insuficiente!
+    </p>
+
+    <p className="mt-1 text-sm">
+      La fuente de alimentación seleccionada no tiene suficiente potencia
+      para los componentes elegidos.
+    </p>
+
+    <p className="mt-2 text-sm font-semibold">
+      Potencia necesaria: {Math.ceil(potenciaNecesaria)} W
+    </p>
+
+    <p className="text-sm font-semibold">
+      Potencia de la fuente: {seleccion.fuente.potencia} W
+    </p>
+  </div>
+)}
 
         <button
           onClick={reiniciarConfiguracion}
